@@ -37,17 +37,23 @@ fi
 make install
 echo "libxc installed--------------------------"
 
-echo " Integrate Libxc with Elk"
 echo ""
-echo "installing elk-libxc"
-echo "re-configure/edit this line in make.inc note: -lxc"
-echo "LIB_LIBXC = libxcf03.a libxc.a -lxc"
+echo "Before installing elk"
+echo "Do these changes in the make.inc"
 echo "Uncomment these two lines in make.inc
+      
       LIB_LIBXC = libxcf03.a libxc.a -lxc
       SRC_LIBXC = libxcf03.f90 libxcifc.f90
      "
+echo "Uncomment this block
+      # GNU Fortran compiler with OpenBLAS, LAPACK and FFTW
+     "     
+echo "Comment this block 
+      # Intel MPI Fortran version 18 and later."
 echo "Ctrl+C to cancel it if above step not done."
 sleep 10
+echo ""
+echo " Integrate Libxc with Elk--------------------------"
 
 # Copy library and module files directly to Elk source folder
 cd "$HOME/src/libxc/lib"
@@ -71,4 +77,3 @@ sudo cp -r "$binary_dir/elk" "/usr/local/bin"
 sudo cp -r "$binary_dir/eos/eos" "/usr/local/bin"
 sudo cp -r "$binary_dir/spacegroup/spacegroup" "/usr/local/bin"
 echo "elk installation finished successfully"
-
